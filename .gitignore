@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+log/
+data/
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors

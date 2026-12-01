@@ -1,0 +1,12 @@
+accelerate==1.10.1
+av==15.1.0
+huggingface-hub==0.35.3
+numpy==1.26.4
+Pillow==11.3.0
+pynvml==13.0.1
+qwen-vl-utils==0.0.14
+salesforce-lavis
+torch==2.8.0
+torchvision
+tqdm==4.67.1
+transformers==4.57.6

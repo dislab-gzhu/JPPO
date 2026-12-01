@@ -1,0 +1,161 @@
+# Multimodal Resource-Exhaustion Attacks on Vision-Language Models via Joint Pixel-Prompt Optimization
+
+🎉 **JPPO was accepted at ACM CCS 2026 and is now published in the proceedings!**
+
+📄 [ACM proceedings paper](https://dl.acm.org/doi/10.1145/3830454.3846595) ·
+📚 [Extended arXiv version](https://arxiv.org/abs/2609.05889v2)
+
+JPPO studies multimodal resource-exhaustion attacks against vision-language
+models by jointly optimizing bounded pixel perturbations and interface-visible
+prompt context. This repository contains the public artifact release, including
+the core optimization code, shared prompt/runtime utilities, model-specific
+adapters, and scripts for running the released evaluation examples.
+
+## Method Overview
+
+<p align="center">
+  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign and JPPO responses alongside a schematic decoding-cost curve" width="520">
+</p>
+
+**Figure 1 (ACM paper).** A benign query and a JPPO query under the same serving
+configuration, with a schematic of cumulative decoding cost.
+
+<p align="center">
+  <img src="assets/jppo_method_overview.png" alt="The two JPPO stages, adversarial warm-up and context-aware refinement" width="900">
+</p>
+
+**Figure 2 (ACM paper).** The two-stage JPPO workflow, from adversarial
+warm-up to context-aware refinement.
+
+## Release Scope
+
+Appendix A of the ACM proceedings paper describes the release of the JPPO
+implementation and evaluation artifact. The artifact includes the optimizer,
+shared utilities, model adapters, a unified entry point, run scripts,
+configurations, dependency specifications, and documentation for controlled
+local evaluation. [Extended Open Science statement](https://arxiv.org/html/2609.05889v2#A1)
+
+This release provides adapters and configurations for Qwen2.5-VL and BLIP-2.
+
+| Model | Adapter | Configuration |
+| --- | --- | --- |
+| Qwen2.5-VL-7B-Instruct | [main_qwen.py](main_qwen.py) | [qwen.env](configs/qwen.env) |
+| BLIP-2 (OPT-2.7B) | [main_blip2.py](main_blip2.py) | [blip2.env](configs/blip2.env) |
+
+The paper also reports external API transfer measurements for Gemini 3.1 Pro
+Preview and Qwen2.5-VL-72B. The released adapters cover the two local models listed above. Full reproduction requires separately obtained datasets,
+pretrained checkpoints, model-specific environments, and compute.
+
+## Paper Versions
+
+Please cite the ACM CCS proceedings paper using the BibTeX below. The extended
+arXiv version includes the Open Science statement, implementation details, and
+additional experimental analyses.
+
+## Code Layout
+
+```text
+jppo.py                 Unified command-line entry point
+jppo_core/prompts.py    Shared prompt construction and decoding policy
+jppo_core/runtime.py    Shared data, logging, sampling, and backend helpers
+main_*.py               Model-specific JPPO backend adapters
+configs/*.env           Default model, data, seed, and loss settings
+scripts/run.sh          Unified experiment launcher
+scripts/run_*.sh        Thin aliases for individual model backends
+assets/                 Figures used by this README
+```
+
+## Requirements
+
+Paper-scale runs require at least one NVIDIA RTX 3090-class GPU with 24 GB of
+memory. The paper experiments used CUDA 12.8, PyTorch 2.8.0, and Python 3.9.
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+`requirements.txt` is a shared dependency baseline for the released examples,
+not a single-model environment file. Some backends may also require the
+standard setup steps of their upstream model repositories.
+
+## Data
+
+Prepare COCO or ImageNet validation images manually. Default paths:
+
+```text
+DATA_ROOT/coco2017/val2017
+DATA_ROOT/imageNet/val
+```
+
+Or pass a custom image folder:
+
+```bash
+DATASET_DIR=/path/to/images bash scripts/run.sh qwen
+DATASET_DIR=/path/to/images bash scripts/run.sh blip2
+```
+
+## Models
+
+- Qwen2.5-VL loads `Qwen/Qwen2.5-VL-7B-Instruct` through Transformers.
+- BLIP2 loads `blip2_opt` with model type `pretrain_opt2.7b` through LAVIS.
+
+Model weights are not included.
+
+## Run
+
+Use the unified entry point:
+
+```bash
+bash scripts/run.sh qwen
+bash scripts/run.sh blip2
+```
+
+Paper-scale defaults are `STOP_IMG=1000` and `SEEDS="256 512 1024"`. Settings
+can be overridden through environment variables or a custom config:
+
+```bash
+STOP_IMG=1000 SEEDS="256" bash scripts/run.sh qwen
+CONFIG_PATH=/path/to/qwen.env bash scripts/run.sh qwen
+python jppo.py --model qwen --help
+```
+
+The model-specific scripts in `scripts/run_*.sh` are thin aliases for the same
+entry point.
+
+## Configuration
+
+Default settings are in `configs/*.env`, including model identifiers, dataset
+selection, seeds, perturbation bounds, optimization steps, decoding settings,
+and JPPO loss weights.
+
+## Responsible Use
+
+This code is released for research on the robustness, efficiency, and security
+of vision-language model serving systems. Use it only in controlled
+environments and with systems for which you have authorization.
+
+## Citation
+
+If you use this work, please cite the ACM CCS proceedings paper.
+
+```bibtex
+@inproceedings{10.1145/3830454.3846595,
+  author    = {Ni, Zhaoxiong and Xiao, Yatie and Pun, Chi-Man and Peng, Fei and Guan, Qingxiao and Tang, Keke},
+  title     = {Multimodal Resource-Exhaustion Attacks on Vision-Language Models via Joint Pixel-Prompt Optimization},
+  booktitle = {Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security},
+  year      = {2026},
+  pages     = {3295--3309},
+  doi       = {10.1145/3830454.3846595}
+}
+```
+
+## Contact
+
+For questions about the artifact, please contact
+`zhaoxiong.ni@e.gzhu.edu.cn`.
+
+## License
+
+This project is released under the MIT License. See `LICENSE` for details.
