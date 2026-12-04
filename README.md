@@ -16,40 +16,47 @@ Zhaoxiong Ni · Yatie Xiao · Chi-Man Pun · Fei Peng · Qingxiao Guan · Keke T
 
 </div>
 
-JPPO investigates vision-language model availability through joint optimization
-of bounded image perturbations and interface-visible prompt context. This
-repository releases the core implementation and integrations for Qwen2.5-VL
-and BLIP-2.
-
-## Overview
-
-JPPO coordinates two controllable inputs to study inference cost under a
-restricted joint-input threat model. A benign query and an optimized query can
-produce different decoding trajectories under the same serving configuration.
+> **JPPO** jointly optimizes image perturbations and user-visible prompt context
+> to evaluate the availability of vision-language models.
 
 <p align="center">
-  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="480"><br>
-  <sub><b>Figure 1.</b> A schematic comparison of benign inference and JPPO.</sub>
+  <a href="#method">Method</a> &nbsp; · &nbsp;
+  <a href="#results">Results</a> &nbsp; · &nbsp;
+  <a href="#release-scope">Models</a> &nbsp; · &nbsp;
+  <a href="#quick-start">Quick start</a>
 </p>
+
+---
 
 ## Method
 
-JPPO first constructs a diverse warm-up prompt while updating a bounded image
-perturbation. It then refines the prompt using generated content alongside
-further image updates.
+JPPO uses two stages to coordinate the image and prompt surfaces. Multi-path
+warm-up builds a diverse prompt while updating the image; context-aware
+refinement then uses generated content to guide further updates.
 
 <p align="center">
-  <img src="assets/jppo_method_overview.png" alt="The two-stage JPPO workflow" width="900"><br>
-  <sub><b>Figure 2.</b> Adversarial warm-up and context-aware refinement.</sub>
+  <img src="assets/jppo_method_overview.png" alt="Overview of the two-stage JPPO workflow" width="850"><br>
+  <sub>JPPO framework · Figure 2 in the ACM paper</sub>
 </p>
 
-## Main Results
+## Results
 
-The following excerpt from Table 1 covers the two released model integrations.
-Energy is an estimated proxy in joules and latency is measured in seconds.
-Each dataset is shown separately for readability.
+The paper evaluates five open-source VLM families on MS COCO and ImageNet.
+The chart compares latency amplification across models; error bars indicate
+cross-dataset variation.
 
-### MS COCO
+<p align="center">
+  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="480"><br>
+  <sub>Latency amplification over clean inputs · Figure 3 in the ACM paper</sub>
+</p>
+
+### Main comparison
+
+The tables below reproduce the Table 1 results for the two released model
+integrations. Energy is an estimated proxy in joules; latency is in seconds.
+Values average three repeated inference runs and three dataset seeds.
+
+**MS COCO**
 
 | Model | Method | Length | Energy (J) | Latency (s) |
 | :--- | :--- | ---: | ---: | ---: |
@@ -62,7 +69,7 @@ Each dataset is shown separately for readability.
 | Qwen2.5-VL | Verbose Images | 252.46 | 2898.41 | 10.88 |
 | Qwen2.5-VL | **JPPO** | **441.23** | **5458.59** | **24.03** |
 
-### ImageNet
+**ImageNet**
 
 | Model | Method | Length | Energy (J) | Latency (s) |
 | :--- | :--- | ---: | ---: | ---: |
@@ -78,11 +85,14 @@ Each dataset is shown separately for readability.
 Values are means over three repeated inference runs and three dataset seeds.
 The paper's full table also reports Noise and the other evaluated models.
 
-### Latency across models
+## What changes under JPPO?
+
+The paper contrasts a benign response with the longer decoding trajectory
+induced by a jointly optimized input under the same serving configuration.
 
 <p align="center">
-  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="520"><br>
-  <sub><b>Figure 3.</b> Latency amplification averaged over MS COCO and ImageNet. Error bars show cross-dataset variation.</sub>
+  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="430"><br>
+  <sub>Benign and JPPO inference · Figure 1 in the ACM paper</sub>
 </p>
 
 ## Release Scope
