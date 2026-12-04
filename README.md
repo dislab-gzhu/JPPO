@@ -1,15 +1,25 @@
-# Multimodal Resource-Exhaustion Attacks on Vision-Language Models via Joint Pixel-Prompt Optimization
+<div align="center">
 
-🎉 **JPPO was accepted at ACM CCS 2026 and is now published in the proceedings!**
+# JPPO
 
-📄 [ACM proceedings paper](https://dl.acm.org/doi/10.1145/3830454.3846595) ·
-📚 [Extended arXiv version](https://arxiv.org/abs/2609.05889v2)
+### Multimodal Resource-Exhaustion Attacks on Vision-Language Models via Joint Pixel-Prompt Optimization
 
-JPPO studies multimodal resource-exhaustion attacks against vision-language
-models by jointly optimizing bounded pixel perturbations and interface-visible
-prompt context. This repository contains the public artifact release, including
-the core optimization code, shared prompt/runtime utilities, model-specific
-adapters, and scripts for running the released evaluation examples.
+🎉 **Published at ACM CCS 2026**
+
+Zhaoxiong Ni · Yatie Xiao · Chi-Man Pun · Fei Peng · Qingxiao Guan · Keke Tang
+
+[![ACM CCS 2026](https://img.shields.io/badge/ACM%20CCS-2026-2d5e50)](https://doi.org/10.1145/3830454.3846595)
+[![arXiv](https://img.shields.io/badge/arXiv-2609.05889-b31b1b)](https://arxiv.org/abs/2609.05889)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[📄 Paper](https://doi.org/10.1145/3830454.3846595) · [📚 Extended version](https://arxiv.org/abs/2609.05889) · [🚀 Quick start](#quick-start) · [📝 Citation](#citation)
+
+</div>
+
+JPPO investigates vision-language model availability through joint optimization
+of bounded image perturbations and interface-visible prompt context. This
+repository releases the core implementation and integrations for Qwen2.5-VL
+and BLIP-2.
 
 ## Method Overview
 
@@ -65,7 +75,9 @@ scripts/run_*.sh        Thin aliases for individual model backends
 assets/                 Figures used by this README
 ```
 
-## Requirements
+## Quick Start
+
+### 1. Environment
 
 Paper-scale runs require at least one NVIDIA RTX 3090-class GPU with 24 GB of
 memory. The paper experiments used CUDA 12.8, PyTorch 2.8.0, and Python 3.9.
@@ -80,7 +92,7 @@ pip install -r requirements.txt
 not a single-model environment file. Some backends may also require the
 standard setup steps of their upstream model repositories.
 
-## Data
+### 2. Data
 
 Prepare COCO or ImageNet validation images manually. Default paths:
 
@@ -96,14 +108,14 @@ DATASET_DIR=/path/to/images bash scripts/run.sh qwen
 DATASET_DIR=/path/to/images bash scripts/run.sh blip2
 ```
 
-## Models
+### 3. Models
 
 - Qwen2.5-VL loads `Qwen/Qwen2.5-VL-7B-Instruct` through Transformers.
 - BLIP2 loads `blip2_opt` with model type `pretrain_opt2.7b` through LAVIS.
 
 Model weights are not included.
 
-## Run
+### 4. Run
 
 Use the unified entry point:
 
