@@ -45,10 +45,18 @@ The paper evaluates five open-source VLM families on MS COCO and ImageNet.
 The chart compares latency amplification across models; error bars indicate
 cross-dataset variation.
 
-<p align="center">
-  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="480"><br>
-  <sub>Latency amplification over clean inputs · Figure 3 in the ACM paper</sub>
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign and JPPO inference comparison" width="400"><br>
+      <sub><b>Benign vs. JPPO.</b> A schematic comparison under the same serving configuration. Figure 1.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="400"><br>
+      <sub><b>Latency amplification.</b> Mean over MS COCO and ImageNet; error bars show cross-dataset variation. Figure 3.</sub>
+    </td>
+  </tr>
+</table>
 
 ### Main comparison
 
@@ -73,16 +81,6 @@ Qwen = Qwen2.5-VL.
 
 Values are means over three repeated inference runs and three dataset seeds.
 The paper's full table also reports Noise and the other evaluated models.
-
-## What changes under JPPO?
-
-The paper contrasts a benign response with the longer decoding trajectory
-induced by a jointly optimized input under the same serving configuration.
-
-<p align="center">
-  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="430"><br>
-  <sub>Benign and JPPO inference · Figure 1 in the ACM paper</sub>
-</p>
 
 ## Release Scope
 
