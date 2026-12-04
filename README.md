@@ -37,6 +37,32 @@ configuration, with a schematic of cumulative decoding cost.
 **Figure 2 (ACM paper).** The two-stage JPPO workflow, from adversarial
 warm-up to context-aware refinement.
 
+## Results
+
+<p align="center">
+  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models for Noise, NICGSlowDown, Verbose Images, and JPPO" width="520">
+</p>
+
+**Latency amplification** averaged over MS COCO and ImageNet. Error bars show
+cross-dataset variation. See Figure 3 in the ACM paper for the full comparison.
+
+The following excerpt from Table 1 reports the two released model integrations.
+Energy is an estimated proxy, and latency is measured in seconds.
+
+| Model | Method | COCO length | COCO energy (J) | COCO latency (s) | ImageNet length | ImageNet energy (J) | ImageNet latency (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BLIP-2 | Clean | 8.36 | 67.38 | 0.42 | 7.07 | 81.50 | 0.55 |
+| BLIP-2 | NICGSlowDown | 86.76 | 567.03 | 4.46 | 103.41 | 663.15 | 5.01 |
+| BLIP-2 | Verbose Images | 211.62 | 1432.61 | 12.07 | 231.31 | 1592.69 | 12.48 |
+| BLIP-2 | **JPPO** | **373.23** | **2324.29** | **19.58** | **361.60** | **2665.96** | **20.16** |
+| Qwen2.5-VL | Clean | 80.24 | 945.97 | 4.61 | 81.52 | 912.43 | 4.53 |
+| Qwen2.5-VL | NICGSlowDown | 146.12 | 1561.60 | 7.28 | 150.64 | 1700.14 | 8.01 |
+| Qwen2.5-VL | Verbose Images | 252.46 | 2898.41 | 10.88 | 247.18 | 2765.49 | 10.41 |
+| Qwen2.5-VL | **JPPO** | **441.23** | **5458.59** | **24.03** | **422.97** | **4867.44** | **21.16** |
+
+Values are means over three repeated inference runs and three dataset seeds.
+The paper's full table also reports Noise and the other evaluated models.
+
 ## Release Scope
 
 Appendix A of the ACM proceedings paper describes the release of the JPPO
