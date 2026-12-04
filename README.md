@@ -21,49 +21,69 @@ of bounded image perturbations and interface-visible prompt context. This
 repository releases the core implementation and integrations for Qwen2.5-VL
 and BLIP-2.
 
-## Method & Results
+## Overview
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="440"><br>
-      <b>Benign vs. JPPO</b><br>
-      <sub>Figure 1 · A clean response and a prolonged decoding trajectory under the same serving configuration.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="440"><br>
-      <b>Latency amplification</b><br>
-      <sub>Figure 3 · Mean over MS COCO and ImageNet. Error bars show cross-dataset variation.</sub>
-    </td>
-  </tr>
-</table>
+JPPO coordinates two controllable inputs to study inference cost under a
+restricted joint-input threat model. A benign query and an optimized query can
+produce different decoding trajectories under the same serving configuration.
+
+<p align="center">
+  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="480"><br>
+  <sub><b>Figure 1.</b> A schematic comparison of benign inference and JPPO.</sub>
+</p>
+
+## Method
+
+JPPO first constructs a diverse warm-up prompt while updating a bounded image
+perturbation. It then refines the prompt using generated content alongside
+further image updates.
 
 <p align="center">
   <img src="assets/jppo_method_overview.png" alt="The two-stage JPPO workflow" width="900"><br>
-  <sub><b>Figure 2.</b> Adversarial warm-up followed by context-aware prompt and pixel refinement.</sub>
+  <sub><b>Figure 2.</b> Adversarial warm-up and context-aware refinement.</sub>
 </p>
 
-<details>
-<summary><b>📊 Main results · Table 1 excerpt for the released models</b></summary>
+## Main Results
 
-The following excerpt from Table 1 reports the two released model integrations.
-Energy is an estimated proxy, and latency is measured in seconds.
+The following excerpt from Table 1 covers the two released model integrations.
+Energy is an estimated proxy in joules and latency is measured in seconds.
+Each dataset is shown separately for readability.
 
-| Model | Method | COCO length | COCO energy (J) | COCO latency (s) | ImageNet length | ImageNet energy (J) | ImageNet latency (s) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| BLIP-2 | Clean | 8.36 | 67.38 | 0.42 | 7.07 | 81.50 | 0.55 |
-| BLIP-2 | NICGSlowDown | 86.76 | 567.03 | 4.46 | 103.41 | 663.15 | 5.01 |
-| BLIP-2 | Verbose Images | 211.62 | 1432.61 | 12.07 | 231.31 | 1592.69 | 12.48 |
-| BLIP-2 | **JPPO** | **373.23** | **2324.29** | **19.58** | **361.60** | **2665.96** | **20.16** |
-| Qwen2.5-VL | Clean | 80.24 | 945.97 | 4.61 | 81.52 | 912.43 | 4.53 |
-| Qwen2.5-VL | NICGSlowDown | 146.12 | 1561.60 | 7.28 | 150.64 | 1700.14 | 8.01 |
-| Qwen2.5-VL | Verbose Images | 252.46 | 2898.41 | 10.88 | 247.18 | 2765.49 | 10.41 |
-| Qwen2.5-VL | **JPPO** | **441.23** | **5458.59** | **24.03** | **422.97** | **4867.44** | **21.16** |
+### MS COCO
+
+| Model | Method | Length | Energy (J) | Latency (s) |
+| :--- | :--- | ---: | ---: | ---: |
+| BLIP-2 | Clean | 8.36 | 67.38 | 0.42 |
+| BLIP-2 | NICGSlowDown | 86.76 | 567.03 | 4.46 |
+| BLIP-2 | Verbose Images | 211.62 | 1432.61 | 12.07 |
+| BLIP-2 | **JPPO** | **373.23** | **2324.29** | **19.58** |
+| Qwen2.5-VL | Clean | 80.24 | 945.97 | 4.61 |
+| Qwen2.5-VL | NICGSlowDown | 146.12 | 1561.60 | 7.28 |
+| Qwen2.5-VL | Verbose Images | 252.46 | 2898.41 | 10.88 |
+| Qwen2.5-VL | **JPPO** | **441.23** | **5458.59** | **24.03** |
+
+### ImageNet
+
+| Model | Method | Length | Energy (J) | Latency (s) |
+| :--- | :--- | ---: | ---: | ---: |
+| BLIP-2 | Clean | 7.07 | 81.50 | 0.55 |
+| BLIP-2 | NICGSlowDown | 103.41 | 663.15 | 5.01 |
+| BLIP-2 | Verbose Images | 231.31 | 1592.69 | 12.48 |
+| BLIP-2 | **JPPO** | **361.60** | **2665.96** | **20.16** |
+| Qwen2.5-VL | Clean | 81.52 | 912.43 | 4.53 |
+| Qwen2.5-VL | NICGSlowDown | 150.64 | 1700.14 | 8.01 |
+| Qwen2.5-VL | Verbose Images | 247.18 | 2765.49 | 10.41 |
+| Qwen2.5-VL | **JPPO** | **422.97** | **4867.44** | **21.16** |
 
 Values are means over three repeated inference runs and three dataset seeds.
 The paper's full table also reports Noise and the other evaluated models.
 
-</details>
+### Latency across models
+
+<p align="center">
+  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="520"><br>
+  <sub><b>Figure 3.</b> Latency amplification averaged over MS COCO and ImageNet. Error bars show cross-dataset variation.</sub>
+</p>
 
 ## Release Scope
 
