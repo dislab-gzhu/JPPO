@@ -21,30 +21,30 @@ of bounded image perturbations and interface-visible prompt context. This
 repository releases the core implementation and integrations for Qwen2.5-VL
 and BLIP-2.
 
-## Method Overview
+## Method & Results
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign inference and JPPO comparison" width="440"><br>
+      <b>Benign vs. JPPO</b><br>
+      <sub>Figure 1 · A clean response and a prolonged decoding trajectory under the same serving configuration.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models" width="440"><br>
+      <b>Latency amplification</b><br>
+      <sub>Figure 3 · Mean over MS COCO and ImageNet. Error bars show cross-dataset variation.</sub>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <img src="assets/jppo_benign_vs_attack_cost.png" alt="Benign and JPPO responses alongside a schematic decoding-cost curve" width="520">
+  <img src="assets/jppo_method_overview.png" alt="The two-stage JPPO workflow" width="900"><br>
+  <sub><b>Figure 2.</b> Adversarial warm-up followed by context-aware prompt and pixel refinement.</sub>
 </p>
 
-**Figure 1 (ACM paper).** A benign query and a JPPO query under the same serving
-configuration, with a schematic of cumulative decoding cost.
-
-<p align="center">
-  <img src="assets/jppo_method_overview.png" alt="The two JPPO stages, adversarial warm-up and context-aware refinement" width="900">
-</p>
-
-**Figure 2 (ACM paper).** The two-stage JPPO workflow, from adversarial
-warm-up to context-aware refinement.
-
-## Results
-
-<p align="center">
-  <img src="assets/jppo_latency_comparison.png" alt="Latency amplification across five models for Noise, NICGSlowDown, Verbose Images, and JPPO" width="520">
-</p>
-
-**Latency amplification** averaged over MS COCO and ImageNet. Error bars show
-cross-dataset variation. See Figure 3 in the ACM paper for the full comparison.
+<details>
+<summary><b>📊 Main results · Table 1 excerpt for the released models</b></summary>
 
 The following excerpt from Table 1 reports the two released model integrations.
 Energy is an estimated proxy, and latency is measured in seconds.
@@ -62,6 +62,8 @@ Energy is an estimated proxy, and latency is measured in seconds.
 
 Values are means over three repeated inference runs and three dataset seeds.
 The paper's full table also reports Noise and the other evaluated models.
+
+</details>
 
 ## Release Scope
 
